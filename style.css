@@ -1,0 +1,273 @@
+/* ── Reset & Base ─────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+  padding: 40px 16px;
+}
+
+/* ── Layout ───────────────────────────────────────────── */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #f8fafc;
+  margin-bottom: 28px;
+  letter-spacing: 0.5px;
+}
+
+/* ── Form Card ────────────────────────────────────────── */
+.form-card {
+  background: #111827;
+  border-radius: 12px;
+  border: 3px solid #475569;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  padding: 28px 32px;
+  margin-bottom: 36px;
+}
+
+.form-card h2 {
+  font-size: 1.15rem;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+/* ── Form Groups ──────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.form-group input {
+  padding: 10px 14px;
+  border: 1.5px solid #334155;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  color: #e2e8f0;
+  background: #0b1220;
+}
+
+.form-group input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+/* Hide browser number spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ── Validation Errors ────────────────────────────────── */
+.error {
+  font-size: 0.78rem;
+  color: #f87171;
+  margin-top: 4px;
+  min-height: 16px;
+}
+
+.form-group input.invalid {
+  border-color: #f87171;
+}
+
+/* ── Buttons ──────────────────────────────────────────── */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+#submit-btn {
+  background: #2563eb;
+  color: #f8fafc;
+  flex: 1;
+}
+
+#submit-btn:hover {
+  background: #1d4ed8;
+}
+
+#cancel-btn {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+#cancel-btn:hover {
+  background: #475569;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── Contacts Section ─────────────────────────────────── */
+.contacts-section h2 {
+  font-size: 1.15rem;
+  color: #cbd5e1;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  background: #2563eb;
+  color: #f8fafc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  padding: 32px 0;
+}
+
+/* ── Contact Cards ────────────────────────────────────── */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-card {
+  background: #111827;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-detail {
+  font-size: 0.83rem;
+  color: #94a3b8;
+}
+
+.contact-detail span {
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+/* ── Card Action Buttons ──────────────────────────────── */
+.card-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-edit {
+  background: #1e3a8a;
+  color: #bfdbfe;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
+
+.btn-edit:hover {
+  background: #1d4ed8;
+}
+
+.btn-delete {
+  background: #7f1d1d;
+  color: #fecaca;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
+
+.btn-delete:hover {
+  background: #991b1b;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 480px) {
+  .form-card {
+    padding: 20px 18px;
+  }
+
+  .contact-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
